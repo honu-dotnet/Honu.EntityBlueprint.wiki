@@ -12,7 +12,7 @@ honu-ear --list
 | `-o`, `--out <folder>` | Output folder. With several targets, each gets its own subfolder named after the target. |
 | `--templates <folder>` | Folder containing the targets (default: `templates` next to the tool). |
 | `--focus <Entity>` | Keep only the part of the model around this entity; meant for diagrams. |
-| `--depth <n>` | How many relation hops `--focus` keeps (default 1). |
+| `--depth <n>` | How many hops `--focus` keeps (default 1); a relation and a base/derived link are one hop each. |
 | `--check` | Validate the model only. |
 | `--list` | List available targets. |
 | `-h`, `--help` | Show help. |
@@ -29,14 +29,14 @@ honu-ear --list
 
 ```powershell
 # EF Core code into the data project
-dotnet honu-ear model.yaml -t ef -o src/MyApp.Data/Generated
+honu-ear model.yaml -t ef -o src/MyApp.Data/Generated
 
 # XPO and LiteDB at once: out/xpo and out/litedb
-dotnet honu-ear model.yaml -t xpo -t litedb -o out
+honu-ear model.yaml -t xpo -t litedb -o out
 
 # Diagram of everything within two hops of Order
-dotnet honu-ear model.yaml -t mermaid -o docs --focus Order --depth 2
+honu-ear model.yaml -t mermaid -o docs --focus Order --depth 2
 
 # Custom target
-dotnet honu-ear model.yaml -t ./my-templates/dapper -o src/MyApp.Data/Generated
+honu-ear model.yaml -t ./my-templates/dapper -o src/MyApp.Data/Generated
 ```

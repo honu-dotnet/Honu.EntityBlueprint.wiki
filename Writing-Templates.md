@@ -41,18 +41,29 @@ missing hint returns null, so `{{ if entity.hints.ef.table }}` is safe.
 
 ## Object reference
 
-**model:** `name`, `namespace`, `id_type`, `id_clr_type`, `source_file`, `enums`, `entities`,
-`relations`, `targets`.
+**model:** `name`, `namespace`, `id_type`, `id_clr_type`, `source_file`, `enums`, `mixins`,
+`entities`, `relations`, `targets`.
 
 **enum:** `name`, `values`.
 
-**entity:** `name`, `plural`, `properties`, `navigations`, `hints`, `is_owned`, `owner`,
-`owned_by` (relation), `references` (navigations holding a FK), `collections`,
+**mixin:** `name`, `properties`, `interface_name` (`I` + name).
+
+**entity:** `name`, `plural`, `properties`, `navigations`, `mixins`, `hints`, `is_owned`,
+`owner`, `owned_by` (relation), `references` (navigations holding a FK), `collections`,
 `indexed_properties`.
+
+`properties` and `navigations` hold what the entity declares itself: its own properties, then
+those of its mixins. Inherited members are not repeated; the generated class gets them from its
+base.
+
+Inheritance (since 0.2.0): `is_abstract`, `base` (null without `extends`), `derived` (direct
+subclasses), `is_derived`, `has_derived`, `is_in_hierarchy`, `root` (the top of the hierarchy, or
+the entity itself), `ancestors` (nearest first), `descendants`, `all_properties` (inherited
+first, from the root down, then the entity's own).
 
 **property:** `name`, `type` (model type), `clr_type` (C# type without `?`), `is_enum`,
 `is_string`, `is_decimal`, `is_reference_type`, `length` (null = unlimited), `precision`,
-`scale`, `nullable`, `unique`, `index`, `hints`.
+`scale`, `nullable`, `unique`, `index`, `hints`, `mixin` (the mixin it comes from, or null).
 
 **navigation:** `name`, `target` (entity), `relation`, `inverse` (null if unidirectional),
 `is_collection`, `is_reference`, `is_principal_side`, `is_dependent_side`, `has_foreign_key`,
@@ -86,7 +97,7 @@ outputs:
 
 ```scriban
 {{~ for e in model.entities ~}}
-{{ e.name }}{{ if e.is_owned }} (owned by {{ e.owner.name }}){{ end }}
+{{ e.name }}{{ if e.base }} : {{ e.base.name }}{{ end }}{{ if e.is_owned }} (owned by {{ e.owner.name }}){{ end }}
 {{~ for p in e.properties ~}}
   {{ p.name }}: {{ p.clr_type }}{{ if p.nullable }}?{{ end }}
 {{~ end ~}}
@@ -94,7 +105,7 @@ outputs:
 ```
 
 ```powershell
-dotnet honu-ear shop.model.yaml -t ./templates/summary -o out
+honu-ear shop.model.yaml -t ./templates/summary -o out
 ```
 
 ## Whitespace

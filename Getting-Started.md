@@ -2,16 +2,27 @@
 
 ## Install
 
-The tool is not on nuget.org yet; build the package from source and install it as a local tool:
+Install the tool from [nuget.org](https://www.nuget.org/packages/Honu.EntityBlueprint.Tool/) as a
+global tool:
 
 ```powershell
-dotnet pack src/Honu.EntityBlueprint.Tool -o nupkg
-dotnet new tool-manifest
-dotnet tool install --local Honu.EntityBlueprint.Tool --add-source ./nupkg
-dotnet honu-ear --list
+dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease
+honu-ear --list
 ```
 
 `--list` prints the built-in targets: `ef`, `litedb`, `mermaid`, `xpo`.
+
+To pin the version for a repository, install it as a local tool instead and run it through
+`dotnet`:
+
+```powershell
+dotnet new tool-manifest
+dotnet tool install Honu.EntityBlueprint.Tool --prerelease
+dotnet honu-ear --list
+```
+
+The commands on these pages use the global `honu-ear`; with a local tool, prefix them with
+`dotnet`.
 
 ## Write a model
 
@@ -53,9 +64,9 @@ Every entity gets an `Id` key automatically. See [Model format](Model-Format) fo
 ## Validate and generate
 
 ```powershell
-dotnet honu-ear shop.model.yaml --check
-dotnet honu-ear shop.model.yaml -t ef -o Data/Generated
-dotnet honu-ear shop.model.yaml -t mermaid -o docs
+honu-ear shop.model.yaml --check
+honu-ear shop.model.yaml -t ef -o Data/Generated
+honu-ear shop.model.yaml -t mermaid -o docs
 ```
 
 Errors are reported with line numbers, for example

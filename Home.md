@@ -15,7 +15,8 @@ shop.model.yaml ──honu-ear──┬─ xpo      → XPCustomObject classes, 
 ## Pages
 
 - [Getting started](Getting-Started): install the tool, write a first model, generate code.
-- [Model format](Model-Format): the complete EAR notation reference.
+- [Model format](Model-Format): the complete EAR notation reference, including
+  [mixins](Model-Format#mixins) and [inheritance](Model-Format#inheritance).
 - [Targets](Targets): what each target generates and where your own code goes.
 - [Writing templates](Writing-Templates): change the generation rules or add a target.
 - [CLI reference](CLI-Reference): every `honu-ear` option.

@@ -1,7 +1,8 @@
 # Targets
 
 Each built-in target is a folder under `src/Honu.EntityBlueprint.Tool/templates/`. All C# targets
-generate one `<Entity>.g.cs` per entity plus `Enums.g.cs`.
+generate one `<Entity>.g.cs` per entity plus `Enums.g.cs`, and `Mixins.g.cs` when the model has
+mixins.
 
 ## How model concepts map
 
@@ -17,6 +18,9 @@ generate one `<Entity>.g.cs` per entity plus `Enums.g.cs`.
 | `string(n)` | `[Size(n)]` | `HasMaxLength` | – |
 | `decimal(p,s)` | `[DbType("decimal(p,s)")]` | `HasPrecision` | – |
 | required | `[Nullable(false)]` (not on references) | `IsRequired` | non-nullable type |
+| mixin | interface `I<Mixin>`, properties copied | same | same |
+| `extends` | `class B : A`, a table per class | `class B : A`, one table (TPH) | `class B : A`, the root's collection with `_type` |
+| `abstract` | `abstract` class, `protected` constructor | `abstract` class | `abstract` class |
 
 ## XPO
 
@@ -65,6 +69,8 @@ Options: `namespace`, `context` (default `<Model>DbContext`).
   with the query to use instead, e.g. `db.Orders().Find(x => x.Customer.Id == Id)`.
 - A static helper class with collection names, typed collection accessors
   (`db.Orders()`) and `EnsureIndexes()`.
+- **Limitation:** a `unique` index counts `null` as a value, so two documents without a value of
+  a nullable `unique` property (e.g. `Email: string(200)? unique`) collide.
 - String lengths and decimal precision are ignored; LiteDB cannot enforce them.
 
 Load references with `Include`, including inside embedded arrays:
@@ -75,11 +81,37 @@ db.Orders().Include(x => x.Customer).Include("$.Items[*].Product").FindById(id);
 
 Options: `namespace`, `database` (default `<Model>LiteDb`).
 
+## Inheritance
+
+*Since 0.2.0.* Each target stores a hierarchy (`extends:`) its own natural way. A strategy cannot
+be chosen per target yet.
+
+**XPO:** the derived class extends its base instead of `baseClass`, and XPO's default applies:
+each class has a table of its own with its own properties, joined to the base by `Id`. XPO adds
+the type column (`ObjectType`) itself. `uow.Query<Payment>()` returns every kind of payment.
+
+**EF Core:** one table per hierarchy (TPH), named after the root (`Payments`), with a
+`Discriminator` column. The configuration of a derived entity calls `HasBaseType<Payment>()`
+instead of `ToTable` and `HasKey`. Columns of derived entities are nullable, because rows of other
+types leave them empty. The `DbContext` has a `DbSet` for every entity, derived ones included
+(`db.CardPayments`).
+
+**LiteDB:** every document of a hierarchy lives in the root's collection (`payments`). LiteDB
+writes the actual type to the `_type` field and creates the right class when reading.
+
+- `db.Payments()` is the collection; `db.CardPayments()` is a read-only `IEnumerable` that reads
+  the whole collection and keeps one type. For large data, query `db.Payments()` instead.
+- `[BsonRef]` to any entity of a hierarchy points to the root's collection.
+- Indexes of derived properties are created on the root's collection. A `unique` one is built on
+  `COALESCE($.Prop, $._id)`: documents of other types do not have the field, and LiteDB would
+  count each of them as a duplicate `null`.
+
 ## Mermaid
 
 Produces `<Model>.md` with a Mermaid `erDiagram` that renders on GitHub, Azure DevOps, in VS Code
 and on mermaid.live. Solid lines are compositions (`owned`), dashed lines associations; labels show
-the navigation names on both sides.
+the navigation names on both sides. A derived entity shows only its own properties and is linked
+to its base with an `is a` line.
 
 Draw a slice around one entity with `--focus Order --depth 1`; the output is then
 `<Model>.<Entity>.md`.
