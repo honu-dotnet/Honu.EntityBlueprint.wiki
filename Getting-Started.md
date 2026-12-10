@@ -10,7 +10,7 @@ dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease
 honu-blueprint --list
 ```
 
-`--list` prints the built-in targets: `ef`, `litedb`, `mermaid`, `xpo`.
+`--list` prints the built-in targets: `dto`, `ef`, `litedb`, `mermaid`, `xpo`.
 
 To pin the version for a repository, install it as a local tool instead and run it through
 `dotnet`:

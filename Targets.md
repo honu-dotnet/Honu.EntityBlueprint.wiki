@@ -81,6 +81,30 @@ db.Orders().Include(x => x.Customer).Include("$.Items[*].Product").FindById(id);
 
 Options: `namespace`, `database` (default `<Model>LiteDb`).
 
+## DTO
+
+Plain data classes for a client of an OData or REST service. They have no persistence attributes
+and are not tied to OData; the only thing they add is `INotifyPropertyChanged`, so they can be
+bound directly in a UI.
+
+- Every property has a backing field and a setter that calls `SetProperty(ref field, value)`,
+  which raises `PropertyChanged` only when the value changes.
+- Root classes derive from `ObservableDto` (generated into `ObservableDto.g.cs`); derived classes
+  extend their base.
+- The shape follows the EF Core target, so it matches what a service built on it serializes:
+  `Id`, explicit foreign key properties (`CustomerId`), `List<T>` collections.
+- Reference navigations are always nullable: the service sends them only when expanded
+  (`$expand`). The foreign key property keeps the model's nullability.
+- Lengths, precision and indexes are ignored.
+- Your code: a second `partial class`.
+
+Use your own base class, e.g. `ObservableObject` from CommunityToolkit.Mvvm, with
+`targets: { dto: { baseClass: ObservableObject } }`. `ObservableDto.g.cs` is then not generated;
+the class must implement `INotifyPropertyChanged` and provide
+`SetProperty<T>(ref T field, T value, string propertyName)` with `[CallerMemberName]`.
+
+Options: `namespace`, `baseClass` (default `ObservableDto`).
+
 ## Inheritance
 
 *Since 0.2.0.* Each target stores a hierarchy (`extends:`) its own natural way. A strategy cannot
@@ -105,6 +129,9 @@ writes the actual type to the `_type` field and creates the right class when rea
 - Indexes of derived properties are created on the root's collection. A `unique` one is built on
   `COALESCE($.Prop, $._id)`: documents of other types do not have the field, and LiteDB would
   count each of them as a duplicate `null`.
+
+**DTO:** plain `class B : A`. Deserializing a derived type depends on the client's serializer;
+with System.Text.Json add `[JsonDerivedType]` to the base in a hand-written partial class.
 
 ## Mermaid
 

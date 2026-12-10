@@ -9,6 +9,7 @@ Mermaid ER diagrams.
 shop.blueprint.yaml ──honu-blueprint──┬─ xpo      → XPCustomObject classes, [Association], [Aggregated]
                                       ├─ ef       → POCOs + IEntityTypeConfiguration + DbContext
                                       ├─ litedb   → POCOs, owned entities embedded, references via [BsonRef]
+                                      ├─ dto      → plain DTOs with INotifyPropertyChanged (OData or REST client)
                                       └─ mermaid  → ER diagram (whole model or a focused slice)
 ```
 
@@ -50,4 +51,4 @@ only the names changed.
 |---|---|
 | `Honu.EntityBlueprint` | Library: loads and validates blueprints into a resolved, target-neutral object model. |
 | `Honu.EntityBlueprint.Tool` | .NET tool `honu-blueprint`: renders templates, ships the built-in targets. |
-| `samples/Shop.*` | Smoke tests that run the generated code against SQLite (XPO, EF Core) and LiteDB. |
+| `samples/Shop.*` | Smoke tests that run the generated code against SQLite (XPO, EF Core) and LiteDB, and check the DTOs (change notification, JSON). |

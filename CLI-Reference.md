@@ -8,7 +8,7 @@ honu-blueprint --list
 
 | Option | Meaning |
 |---|---|
-| `-t`, `--target <target>` | Built-in target (`xpo`, `ef`, `litedb`, `mermaid`) or a path to a template folder. Repeatable. |
+| `-t`, `--target <target>` | Built-in target (`xpo`, `ef`, `litedb`, `dto`, `mermaid`) or a path to a template folder. Repeatable. |
 | `-o`, `--out <folder>` | Output folder. With several targets, each gets its own subfolder named after the target. |
 | `--templates <folder>` | Folder containing the targets (default: `templates` next to the tool). |
 | `--focus <Entity>` | Keep only the part of the model around this entity; meant for diagrams. |
