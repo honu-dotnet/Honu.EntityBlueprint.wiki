@@ -7,7 +7,7 @@ global tool:
 
 ```powershell
 dotnet tool install --global Honu.EntityBlueprint.Tool --prerelease
-honu-ear --list
+honu-blueprint --list
 ```
 
 `--list` prints the built-in targets: `ef`, `litedb`, `mermaid`, `xpo`.
@@ -18,15 +18,15 @@ To pin the version for a repository, install it as a local tool instead and run 
 ```powershell
 dotnet new tool-manifest
 dotnet tool install Honu.EntityBlueprint.Tool --prerelease
-dotnet honu-ear --list
+dotnet honu-blueprint --list
 ```
 
-The commands on these pages use the global `honu-ear`; with a local tool, prefix them with
+The commands on these pages use the global `honu-blueprint`; with a local tool, prefix them with
 `dotnet`.
 
-## Write a model
+## Write a blueprint
 
-Create `shop.model.yaml`:
+Create `shop.blueprint.yaml`:
 
 ```yaml
 model: Shop
@@ -59,18 +59,19 @@ relations:
   - OrderItem.Product *--1 Product
 ```
 
-Every entity gets an `Id` key automatically. See [Model format](Model-Format) for the full notation.
+Every entity gets an `Id` key automatically. See [Blueprint format](Blueprint-Format) for the full
+notation.
 
 ## Validate and generate
 
 ```powershell
-honu-ear shop.model.yaml --check
-honu-ear shop.model.yaml -t ef -o Data/Generated
-honu-ear shop.model.yaml -t mermaid -o docs
+honu-blueprint shop.blueprint.yaml --check
+honu-blueprint shop.blueprint.yaml -t ef -o Data/Generated
+honu-blueprint shop.blueprint.yaml -t mermaid -o docs
 ```
 
 Errors are reported with line numbers, for example
-`shop.model.yaml(12): error: B.X: unknown flag 'unqiue' (allowed: unique, index)`.
+`shop.blueprint.yaml(12): error: B.X: unknown flag 'unqiue' (allowed: unique, index)`.
 
 ## Add your own code
 
@@ -96,8 +97,8 @@ entity) are removed from the output folder.
 
 ## The samples
 
-`samples/` contains a full model (`shop.model.yaml`) and three console projects that exercise
-the generated code against a real database:
+`samples/` contains a full blueprint (`shop.blueprint.yaml`) and three console projects that
+exercise the generated code against a real database:
 
 ```powershell
 .\samples\generate.ps1

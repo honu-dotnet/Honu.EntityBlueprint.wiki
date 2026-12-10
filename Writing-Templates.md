@@ -105,7 +105,7 @@ outputs:
 ```
 
 ```powershell
-honu-ear shop.model.yaml -t ./templates/summary -o out
+honu-blueprint shop.blueprint.yaml -t ./templates/summary -o out
 ```
 
 ## Whitespace

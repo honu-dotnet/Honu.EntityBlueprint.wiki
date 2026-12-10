@@ -1,9 +1,9 @@
 # CLI reference
 
 ```
-honu-ear <model.yaml> -t <target> [-t <target> ...] -o <output folder> [options]
-honu-ear <model.yaml> --check
-honu-ear --list
+honu-blueprint <blueprint.yaml> -t <target> [-t <target> ...] -o <output folder> [options]
+honu-blueprint <blueprint.yaml> --check
+honu-blueprint --list
 ```
 
 | Option | Meaning |
@@ -29,14 +29,14 @@ honu-ear --list
 
 ```powershell
 # EF Core code into the data project
-honu-ear model.yaml -t ef -o src/MyApp.Data/Generated
+honu-blueprint shop.blueprint.yaml -t ef -o src/MyApp.Data/Generated
 
 # XPO and LiteDB at once: out/xpo and out/litedb
-honu-ear model.yaml -t xpo -t litedb -o out
+honu-blueprint shop.blueprint.yaml -t xpo -t litedb -o out
 
 # Diagram of everything within two hops of Order
-honu-ear model.yaml -t mermaid -o docs --focus Order --depth 2
+honu-blueprint shop.blueprint.yaml -t mermaid -o docs --focus Order --depth 2
 
 # Custom target
-honu-ear model.yaml -t ./my-templates/dapper -o src/MyApp.Data/Generated
+honu-blueprint shop.blueprint.yaml -t ./my-templates/dapper -o src/MyApp.Data/Generated
 ```
