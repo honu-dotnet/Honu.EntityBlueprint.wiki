@@ -95,6 +95,19 @@ Re-run the same command after every model change. Files are only rewritten when 
 changes, and `*.g.*` files that the model no longer produces (for example after deleting an
 entity) are removed from the output folder.
 
+## Let an AI agent edit the model
+
+`honu-blueprint --agent-help` prints instructions for AI coding agents, matching the installed
+version. Point the agents in your repository to them once:
+
+```powershell
+honu-blueprint shop.blueprint.yaml --init-agents
+```
+
+This adds a short section to `AGENTS.md` (read by Codex, Copilot, Cursor, Gemini and others) and
+updates it on later runs; `--agents-file CLAUDE.md` writes to another file. See
+[CLI reference](CLI-Reference).
+
 ## The samples
 
 `samples/` contains a full blueprint (`shop.blueprint.yaml`) and three console projects that

@@ -4,6 +4,8 @@
 honu-blueprint <blueprint.yaml> -t <target> [-t <target> ...] -o <output folder> [options]
 honu-blueprint <blueprint.yaml> --check
 honu-blueprint --list
+honu-blueprint --agent-help
+honu-blueprint [<blueprint.yaml>] --init-agents [--agents-file <file>]
 ```
 
 | Option | Meaning |
@@ -15,6 +17,9 @@ honu-blueprint --list
 | `--depth <n>` | How many hops `--focus` keeps (default 1); a relation and a base/derived link are one hop each. |
 | `--check` | Validate the model only. |
 | `--list` | List available targets. |
+| `--agent-help` | Print instructions for AI coding agents: workflow, rules and the blueprint format. |
+| `--init-agents` | Add a section pointing agents to `--agent-help` to `AGENTS.md`, or update the one added before. With a blueprint, the section names it. |
+| `--agents-file <file>` | File `--init-agents` writes to (default `AGENTS.md`). |
 | `-h`, `--help` | Show help. |
 
 ## Behaviour
